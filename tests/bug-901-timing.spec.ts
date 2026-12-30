@@ -16,7 +16,5 @@ test("BUG-901: cart badge appears after adding a product", async ({ page }) => {
       setTimeout(() => button.click(), ms);
     }, delayMs);
 
-  // Bug under investigation
-  await page.waitForTimeout(1000);
-  expect(await page.getByTestId("shopping-cart-badge").isVisible()).toBe(true);
+  await expect(page.getByTestId("shopping-cart-badge")).toHaveText("1");
 });
