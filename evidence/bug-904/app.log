@@ -1,0 +1,51 @@
+npm notice run npx
+npm notice run ^"playwright^" test tests/bug-904
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests\bug-904-classification.spec.ts:6:1 › BUG-904: catalog is available and correct (4.6s)
+
+
+  1) [chromium] › tests\bug-904-classification.spec.ts:6:1 › BUG-904: catalog is available and correct 
+
+    Error: Each product should have its own image
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 6
+    Received: 1
+
+      26 |     all.map((img) => img.getAttribute("src")),
+      27 |   );
+    > 28 |   expect(new Set(sources).size, "Each product should have its own image").toBe(
+         |                                                                           ^
+      29 |     6,
+      30 |   );
+      31 | });
+        at C:\Users\yosama\Unifonic\Internship\Projects\playwright-flaky-test-debugging\tests\bug-904-classification.spec.ts:28:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\bug-904-classification-BUG-81271-og-is-available-and-correct-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\bug-904-classification-BUG-81271-og-is-available-and-correct-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\bug-904-classification-BUG-81271-og-is-available-and-correct-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\bug-904-classification-BUG-81271-og-is-available-and-correct-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\bug-904-classification-BUG-81271-og-is-available-and-correct-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests\bug-904-classification.spec.ts:6:1 › BUG-904: catalog is available and correct 
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m
