@@ -5,3 +5,11 @@ npm ci
 npx playwright install chromium
 npx playwright test
 ```
+
+## BUG-901 - Timing failure
+
+Injects a random delay before the cart updates. Analysis: `docs/BUG-901.md`.
+
+```bash
+npx playwright test tests/bug-901-timing.spec.ts --repeat-each=10 --workers=1
+```
