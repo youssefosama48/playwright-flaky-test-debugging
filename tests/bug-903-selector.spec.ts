@@ -18,11 +18,12 @@ for (const { value, firstItem } of sortOptions) {
 
     await page
       .getByTestId("inventory-item")
-      .first()
+      .filter({ has: page.getByText("Sauce Labs Backpack", { exact: true }) })
       .getByRole("button", { name: "Add to cart" })
       .click();
 
     await page.getByTestId("shopping-cart-link").click();
+    await expect(page.getByTestId("title")).toHaveText("Your Cart");
     await expect(page.getByTestId("inventory-item-name")).toHaveText(
       "Sauce Labs Backpack",
     );
